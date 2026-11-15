@@ -1,4 +1,4 @@
-import { getPosts } from "@/utils/utils";
+import { getPosts, sortPosts } from "@/utils/utils";
 import { Grid } from "@once-ui-system/core";
 import Post from "./Post";
 
@@ -24,9 +24,7 @@ export function Posts({
     allBlogs = allBlogs.filter((post) => !exclude.includes(post.slug));
   }
 
-  const sortedBlogs = allBlogs.sort((a, b) => {
-    return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
-  });
+  const sortedBlogs = sortPosts(allBlogs);
 
   const displayedBlogs = range
     ? sortedBlogs.slice(range[0] - 1, range.length === 2 ? range[1] : sortedBlogs.length)

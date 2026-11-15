@@ -1,0 +1,70 @@
+---
+title: "PDF Document Intelligence"
+summary: "RAG-powered PDF question answering with page-level source citations."
+image: "/images/projects/pdf-document-intelligence-answer.png"
+imageAlt: "PDF Document Intelligence showing an uploaded synthetic PDF, a Gemini answer, a page-one source citation, and retrieved evidence"
+imageCaption: "Real local Docker application: the synthetic PDF, an actual Gemini-generated answer, and physical-page source evidence."
+aspectRatio: "1440 / 1280"
+tag: "Generative AI & RAG"
+featured: true
+featuredOrder: 2
+technologies: ["Next.js", "FastAPI", "MiniLM", "ChromaDB", "Gemini", "Docker Compose"]
+link: "https://github.com/Oghuz20/energy-environment-rag"
+---
+
+[GitHub repository](https://github.com/Oghuz20/energy-environment-rag) · [Run locally with Docker Compose](https://github.com/Oghuz20/energy-environment-rag#quick-start-with-docker-compose)
+
+## From PDF documents to inspectable answers
+
+Finding an answer in a long PDF is only useful if you can trace it back to the source.
+**PDF Document Intelligence** lets users upload a text-based PDF, ask natural-language
+questions, and inspect generated answers alongside retrieved passages and physical-page citations.
+
+The full application runs **locally with Docker Compose**. There is no always-running
+public RAG backend. The media below records the real local application; the interactive
+example uses saved, illustrative data.
+
+## Architecture and workflow
+
+The **Next.js** frontend uploads a PDF to **FastAPI**. The backend extracts text page by
+page, creates page-contained chunks, and generates local **MiniLM** embeddings.
+**ChromaDB** retrieves relevant passages within the selected temporary workspace.
+**Gemini** receives the question and retrieved evidence to generate an answer.
+
+`Upload → Extract pages → Chunk → Embed → Retrieve → Generate → Inspect sources`
+
+Each chunk retains its physical page and page-local character offsets. Citations are
+constructed from retrieved metadata; they provide source provenance rather than
+automatic verification of every generated claim.
+
+## Recorded application walkthrough
+
+The 44-second, silent recording shows the synthetic PDF upload, a question, an actual
+Gemini answer, and expanded page evidence. This is a recording of the local Docker application.
+
+<video controls playsInline preload="metadata" poster="/images/projects/pdf-document-intelligence-answer.png" aria-label="PDF Document Intelligence local application walkthrough" style={{ width: "100%", height: "auto" }}>
+  <source src="/videos/pdf-document-intelligence-demo.mp4" type="video/mp4" />
+  <a href="/videos/pdf-document-intelligence-demo.mp4">Open the recorded walkthrough</a>
+</video>
+
+[Open or download the recorded walkthrough](/videos/pdf-document-intelligence-demo.mp4).
+
+## Explore a precomputed example
+
+<PdfDocumentDemo />
+
+## Isolation, local execution, and testing
+
+The application uses temporary, capability-protected workspaces and workspace-scoped
+records in a disposable Chroma collection. Bounded, process-local caching can reuse
+extracted text, chunks, and embeddings for repeated PDF uploads. Workspace deletion and
+cache retention are separate lifecycles.
+
+Docker Compose starts the frontend and backend together. The live application needs a
+backend Gemini key; the portfolio example needs no key or running RAG service.
+Automated **pytest** and **Vitest** tests cover the pipeline, workspace isolation and
+cleanup, caching, citations, API handling, and frontend interactions.
+
+Text-based PDFs are supported; OCR is not included. Questions and retrieved excerpts
+are sent to Gemini during live local use. Answers should be checked against the original
+PDF pages. See the repository for setup, limits, and retention details.

@@ -1,67 +1,42 @@
 ---
 title: "Landslide Detection Using Deep Learning"
-description: "How I built a semantic segmentation model for landslide detection from satellite imagery."
+summary: "Lessons from a PyTorch graduation thesis using UNet++, EfficientNet-b5, and Landslide4Sense, including the limits of threshold-selected evaluation."
 publishedAt: "2025-02-15"
 image: "/images/projects/landslide.png"
+imageCaption: "Historical individual example: F1 0.9384 is image-specific. Final-model provenance is unverified; this is not the aggregate test result."
 tag: "Computer Vision"
 ---
-## Introduction
 
-Landslides are dangerous natural disasters that cause environmental and economic damage. Early detection can help reduce risk and improve disaster response planning.
+## Graduation thesis
 
-In this project, I developed a deep learning model to detect landslides from satellite imagery using semantic segmentation.
+My graduation thesis explored semantic segmentation of landslides using **PyTorch** and
+**Landslide4Sense**. Inputs contain fourteen channels: twelve Sentinel-2 bands, slope,
+and DEM. The final documented experiment uses **UNet++ with EfficientNet-b5**.
 
----
+[Read the project case study](/work/landslide-detection) · [GitHub repository](https://github.com/Oghuz20/Landslide-Detection-Satellite-AI)
 
-## Problem
+## Learning from imbalanced data
 
-The main challenge was extreme class imbalance.
+Only about 1.9% of pixels represent landslides. I focused on F1, precision, and recall,
+using weighted binary cross-entropy with Dice loss, augmentation, and Optuna tuning.
+Two-phase training used the training split first, then combined training and validation data.
 
-Only about 1.9% of pixels represented landslides, while the rest were background. Because of this, accuracy was not a reliable metric.
+The notebook records F1 **0.6937**, precision **0.6694**, and recall **0.7198** on the test
+set. Its decision threshold was selected by sweeping that test set. These are recorded
+results, not an independent fixed-threshold benchmark or a claim of competition ranking.
 
-Instead, I focused on:
+## Architecture and evidence
 
-- F1 Score
-- Recall
-- Precision
+The [experiment notebook](https://github.com/Oghuz20/Landslide-Detection-Satellite-AI/blob/main/notebook/landslide-v2-kaggle.ipynb)
+contains the final UNet++ experiment. An older Attention U-Net remains in `src/model.py`;
+it should not be confused with this model.
 
----
+The retained visualization shows an individual historical example with F1 0.9384. Its
+origin has not been verified against the final checkpoint. It illustrates predictions
+and errors, rather than establishing the aggregate result.
 
-## Model Architecture
+## What I learned
 
-I used:
-
-- **UNet++** architecture  
-- EfficientNet-b5 encoder  
-- Binary segmentation output  
-- Data augmentation  
-- Loss function adjusted for imbalance  
-
----
-
-## Results
-
-The model achieved:
-
-- Accuracy: ~0.98  
-- Improved F1-score compared to baseline UNet  
-- Strong recall performance for minority class  
-
----
-
-## What I Learned
-
-This project helped me understand:
-
-- Handling imbalanced datasets  
-- Evaluation metrics in segmentation  
-- Deep learning optimization  
-- Real-world environmental AI applications  
-
----
-
-## Conclusion
-
-AI-based satellite monitoring can significantly improve natural disaster detection systems.
-
-This project represents my interest in combining deep learning with environmental sustainability challenges.
+Threshold choice, class imbalance, small positive regions, and geographic domain shift
+all affect evaluation. The work strengthened my semantic segmentation and optimization
+skills while showing why a useful visualization and an aggregate metric tell different stories.

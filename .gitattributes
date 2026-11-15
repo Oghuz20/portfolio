@@ -1,0 +1,8 @@
+# Preserve approved demonstration assets byte-for-byte on every platform.
+/public/images/projects/pdf-document-intelligence-answer.png binary
+/public/videos/pdf-document-intelligence-demo.mp4 binary
+/public/demos/pdf-document-intelligence/synthetic_energy_brief.pdf binary
+/src/resources/pdf-document-demo.json -text
+
+# The archive preserves historical Markdown, including its original hard breaks.
+/docs/archive/stage-1-project-content.md whitespace=-blank-at-eol,-blank-at-eof

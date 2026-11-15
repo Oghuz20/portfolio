@@ -1,77 +1,53 @@
 ---
-title: Handwritten Alphabet Predictor (A–Z)
-description: Browser-based AI system that recognizes handwritten English letters using TensorFlow.js and the EMNIST dataset.
-image: /images/projects/alphabet-ai.png
+title: "Handwritten Alphabet Recognition (A–Z)"
+summary: "TensorFlow CNN handwriting recognition with canvas input, TensorFlow.js browser inference, and case-insensitive top-three letter predictions."
+image: "/images/projects/alphabet-ai.png"
+imageAlt: "Alphabet recognition application showing a drawing, top-three predictions, and the model input preview"
+aspectRatio: "1159 / 857"
 publishedAt: "2026-03-06"
-tag: Machine Learning
+tag: "Machine Learning"
+featured: true
+featuredOrder: 3
+technologies: ["TensorFlow", "CNN", "EMNIST", "TensorFlow.js", "Next.js"]
+link: "https://github.com/Oghuz20/alphabet-ai"
+demo: "https://alphabet-ai-mu.vercel.app/"
 ---
 
-## Live Application
-
-**Live Demo:**  
-https://alphabet-ai-mu.vercel.app/
-
-**GitHub Repository:**  
-https://github.com/Oghuz20/alphabet-ai
+[Try the live application](https://alphabet-ai-mu.vercel.app/) · [GitHub repository](https://github.com/Oghuz20/alphabet-ai)
 
 ## Overview
 
-The **Handwritten Alphabet Predictor** is a browser-based machine learning application that recognizes handwritten English letters.
+A browser-based handwriting application built around a **TensorFlow CNN** trained on
+letters from **EMNIST ByClass**. Draw a letter on the canvas, then run prediction to see
+the most likely character and the top three predictions.
 
-Users draw a character on a canvas and the system predicts the corresponding letter using a neural network trained on the **EMNIST ByClass dataset**.
+The exported model runs locally in the browser through **TensorFlow.js**. Inference
+requires no application backend server.
 
-The entire model runs directly in the browser using **TensorFlow.js**, enabling real-time predictions without requiring a backend server.
+## Case-insensitive predictions
 
----
+The deployed model has **52 outputs** for uppercase and lowercase letters. The application
+adds the paired probabilities to produce **26 letter predictions**:
 
-## Key Features
+`P(letter) = P(uppercase) + P(lowercase)`
 
-- Interactive canvas for drawing handwritten letters
-- Real-time AI-powered predictions
-- Case-insensitive recognition (handles uppercase and lowercase)
-- Top-3 prediction probabilities
-- Debug visualization of the 28×28 input image
-- Fully client-side inference using TensorFlow.js
+This describes the letters model, not the total number of classes in EMNIST ByClass.
 
----
+## Preprocessing and input inspection
 
-## Technical Approach
+The canvas pipeline centers and resizes the drawing to 28 × 28 pixels, converts intensities,
+removes noise through binarization, aligns the center of mass, and corrects orientation.
+These steps reduce differences between canvas drawings and training samples; they do not
+guarantee identical distributions or correct recognition of every handwriting style.
 
-The model was trained on the **EMNIST ByClass dataset**, which contains both uppercase and lowercase handwritten characters.
+A model-input preview makes preprocessing visible. The interface also provides top-three
+scores and feedback when the prediction is uncertain.
 
-The dataset produces **52 classes (A–Z and a–z)**.
+## Technology stack
 
-To build a case-insensitive classifier, the application merges probabilities:
+TensorFlow / CNN training, EMNIST ByClass letters, TensorFlow.js, Next.js App Router,
+TypeScript, HTML Canvas, and Vercel.
 
-
-P(letter) = P(uppercase) + P(lowercase)
-
-
-This results in **26 final output classes**.
-
----
-
-## Preprocessing Pipeline
-
-User drawings from a browser canvas differ from EMNIST images, so several preprocessing steps are applied before inference:
-
-- Centering and resizing drawings to **28×28 pixels**
-- Grayscale conversion and pixel inversion
-- Binarization to remove noise
-- Center-of-mass alignment
-- Orientation correction to match EMNIST formatting
-
-These transformations ensure that user drawings match the training data distribution.
-
----
-
-## Technology Stack
-
-- Next.js (App Router)
-- TypeScript
-- TensorFlow.js
-- HTML Canvas API
-- Vercel Deployment
-
----
-
+The repository includes a separate 26-output training script. The deployed application
+loads the 52-output graph model and merges probabilities at inference. No numerical test
+accuracy is claimed here without evaluation evidence for that specific pipeline.

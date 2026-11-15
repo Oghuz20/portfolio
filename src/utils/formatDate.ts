@@ -1,4 +1,5 @@
-export function formatDate(date: string, includeRelative = false) {
+export function formatDate(date: string | undefined, includeRelative = false) {
+  if (!date || !Number.isFinite(Date.parse(date))) return "";
   const currentDate = new Date();
 
   if (!date.includes("T")) {

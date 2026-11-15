@@ -1,114 +1,61 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
-import { routes, protectedRoutes } from "@/resources";
-import { Flex, Spinner, Button, Heading, Column, PasswordInput } from "@once-ui-system/core";
-import NotFound from "@/app/not-found";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Button, Heading, Column, PasswordInput, Text } from "@once-ui-system/core";
 
-interface RouteGuardProps {
-  children: React.ReactNode;
-}
-
-const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
-  const pathname = usePathname();
-  const [isRouteEnabled, setIsRouteEnabled] = useState(false);
-  const [isPasswordRequired, setIsPasswordRequired] = useState(false);
+// Only protected pages render this form. Authorization is checked by PageAccess
+// on the server; successful login refreshes that check rather than exposing children.
+export function RouteGuard() {
+  const router = useRouter();
   const [password, setPassword] = useState("");
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [error, setError] = useState<string | undefined>(undefined);
-  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string>();
+  const [submitting, setSubmitting] = useState(false);
 
-  useEffect(() => {
-    const performChecks = async () => {
-      setLoading(true);
-      setIsRouteEnabled(false);
-      setIsPasswordRequired(false);
-      setIsAuthenticated(false);
-
-      const checkRouteEnabled = () => {
-        if (!pathname) return false;
-
-        if (pathname in routes) {
-          return routes[pathname as keyof typeof routes];
-        }
-
-        const dynamicRoutes = ["/blog", "/work"] as const;
-        for (const route of dynamicRoutes) {
-          if (pathname?.startsWith(route) && routes[route]) {
-            return true;
-          }
-        }
-
-        return false;
-      };
-
-      const routeEnabled = checkRouteEnabled();
-      setIsRouteEnabled(routeEnabled);
-
-      if (protectedRoutes[pathname as keyof typeof protectedRoutes]) {
-        setIsPasswordRequired(true);
-
-        const response = await fetch("/api/check-auth");
-        if (response.ok) {
-          setIsAuthenticated(true);
-        }
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+    setError(undefined);
+    try {
+      const response = await fetch("/api/authenticate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (!response.ok) {
+        setError(response.status === 401 ? "Incorrect password" : "Unable to sign in. Try again.");
+        return;
       }
-
-      setLoading(false);
-    };
-
-    performChecks();
-  }, [pathname]);
-
-  const handlePasswordSubmit = async () => {
-    const response = await fetch("/api/authenticate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password }),
-    });
-
-    if (response.ok) {
-      setIsAuthenticated(true);
-      setError(undefined);
-    } else {
-      setError("Incorrect password");
+      setPassword("");
+      router.refresh();
+    } catch {
+      setError("Unable to sign in. Check your connection and try again.");
+    } finally {
+      setSubmitting(false);
     }
-  };
-
-  if (loading) {
-    return (
-      <Flex fillWidth paddingY="128" horizontal="center">
-        <Spinner />
-      </Flex>
-    );
   }
 
-  if (!isRouteEnabled) {
-    return <NotFound />;
-  }
-
-  if (isPasswordRequired && !isAuthenticated) {
-    return (
-      <Column paddingY="128" maxWidth={24} gap="24" center>
-        <Heading align="center" wrap="balance">
-          This page is password protected
-        </Heading>
-        <Column fillWidth gap="8" horizontal="center">
+  return (
+    <Column paddingY="128" maxWidth={24} gap="24" center>
+      <Heading align="center" wrap="balance">
+        This page is password protected
+      </Heading>
+      <form onSubmit={submit} style={{ width: "100%" }}>
+        <Column fillWidth gap="8">
           <PasswordInput
             id="password"
             label="Password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(event) => setPassword(event.target.value)}
             errorMessage={error}
           />
-          <Button onClick={handlePasswordSubmit}>Submit</Button>
+          {error && <Text role="alert">{error}</Text>}
+          <Button type="submit" disabled={submitting}>
+            {submitting ? "Checking…" : "Submit"}
+          </Button>
         </Column>
-      </Column>
-    );
-  }
-
-  return <>{children}</>;
-};
-
-export { RouteGuard };
+      </form>
+    </Column>
+  );
+}

@@ -17,7 +17,24 @@ The model focuses on handling strong class imbalance and improving F1-score perf
 GitHub Repository:
 https://github.com/Oghuz20/Landslide-Detection-Satellite-AI
 
-### Cats vs Dogs Image Classification
+### PDF Document Intelligence
+
+RAG-powered PDF question answering with page-level source citations. The complete
+Next.js/FastAPI application runs locally with Docker Compose. Its portfolio page
+includes the real application screenshot, a recorded walkthrough, and a clearly labeled
+precomputed example that needs no RAG backend or API key.
+
+GitHub: https://github.com/Oghuz20/energy-environment-rag
+
+### Handwritten Alphabet Recognition (A–Z)
+
+TensorFlow CNN handwriting recognition with TensorFlow.js browser inference, canvas input, and top-three case-insensitive predictions.
+
+GitHub: https://github.com/Oghuz20/alphabet-ai
+
+Live demo: https://alphabet-ai-mu.vercel.app/
+
+### Additional learning project: Cats vs Dogs Image Classification
 
 A Convolutional Neural Network (CNN) model built to classify images of cats and dogs.
 The project includes dataset preprocessing, model training, and evaluation.
@@ -38,7 +55,7 @@ https://github.com/Oghuz20/cats-vs-dogs
 
 ## 📌 About Me
 
-I am an AI & Machine Learning enthusiast with a background in Process Automation Engineering.
+I am an AI & Machine Learning Engineer with a background in Process Automation Engineering.
 My interests include computer vision, deep learning, and applying AI solutions to real-world problems.
 
 ## 📬 Contact
@@ -50,4 +67,32 @@ GitHub
 https://github.com/Oghuz20
 
 Portfolio
-https://portfolio-oghuz20s-projects.vercel.app
+https://oghuz20.vercel.app
+
+## Local development and checks
+
+Use the existing pnpm lockfile and installed dependencies. From the repository root:
+
+```powershell
+pnpm dev
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm validate:content
+pnpm build
+```
+
+Primary case studies come from local MDX; GitHub statistics are optional and fail
+independently. Public page content is server-rendered. The existing password mechanism
+is checked by the server before protected page content is returned; it is not a complete
+production authentication system. Gallery is hidden while it has no content.
+
+Metadata supports legacy `description`, `image`, and `date` fields. Current pages use
+`summary` and `publishedAt`; an absent date remains absent. Existing publication dates
+are retained and do not represent thesis completion dates. Previous project narratives
+are preserved in `docs/archive/stage-1-project-content.md`.
+
+The PDF example imports the unchanged synthetic Q&A data into a small client component.
+It displays one authored question/answer/citation and makes no AI or backend calls.
+Approved screenshot/video assets and the synthetic PDF are copied byte-for-byte from
+the RAG repository. Project ordering is explicit and does not invent publication dates.

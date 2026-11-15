@@ -1,51 +1,60 @@
 ---
 title: "Landslide Detection Using Deep Learning"
-description: Deep learning–based semantic segmentation model for detecting landslides from multispectral satellite imagery using UNet++ with an EfficientNet-b5 encoder.
-date: "2025-02-01"
+summary: "Graduation thesis using PyTorch and UNet++ with EfficientNet-b5 for pixel-level landslide segmentation on Landslide4Sense."
+publishedAt: "2025-02-01"
 image: "/images/projects/landslide.png"
-tags: ["Deep Learning", "Computer Vision", "Semantic Segmentation"]
+imageAlt: "Historical landslide example comparing satellite imagery, ground truth, and a prediction"
+imageCaption: "Historical individual example (image_741.h5): F1 0.9384 applies only to this image. Its model provenance is not verified; it is not the aggregate 0.6937 result or a verified final-model prediction."
+aspectRatio: "2326 / 1477"
+tag: "Computer Vision"
+featured: true
+featuredOrder: 1
+technologies: ["PyTorch", "UNet++", "EfficientNet-b5", "Landslide4Sense", "Optuna"]
+link: "https://github.com/Oghuz20/Landslide-Detection-Satellite-AI"
 ---
+
+[GitHub repository](https://github.com/Oghuz20/Landslide-Detection-Satellite-AI)
 
 ## Overview
 
-This project focuses on detecting landslides from satellite imagery using deep learning-based semantic segmentation.
+My graduation thesis investigates pixel-level landslide segmentation on **Landslide4Sense**.
+Each input has **fourteen channels**: twelve Sentinel-2 multispectral bands, slope, and
+elevation (DEM). The final documented experiment uses **PyTorch**, **UNet++**, and an
+**EfficientNet-b5** encoder.
 
-Due to extreme class imbalance (landslide pixels ≈ 1.9%), the primary evaluation metrics were F1-score and Recall instead of overall Accuracy.
+Only about 1.9% of pixels represent landslides, so F1, precision, and recall are more
+informative than overall accuracy for this imbalanced segmentation task.
 
----
+## Architecture and training
 
-## Model Architecture
+- UNet++ with EfficientNet-b5 and scSE decoder attention.
+- Image preprocessing and augmentation for 128 × 128 satellite patches.
+- Weighted binary cross-entropy and Dice loss to address class imbalance.
+- Optuna hyperparameter optimization and two-phase training: training data first,
+  followed by combined training and validation data.
 
-- UNet++ with EfficientNet-b5 encoder
-- Binary segmentation (landslide vs non-landslide)
-- Data preprocessing and augmentation applied
-- Loss function adjusted for class imbalance
+The [final experiment notebook](https://github.com/Oghuz20/Landslide-Detection-Satellite-AI/blob/main/notebook/landslide-v2-kaggle.ipynb)
+contains the UNet++ implementation and recorded outputs. The repository also retains an
+older Attention U-Net in `src/model.py`; that file is not the final model described here.
 
----
+## Recorded evaluation
 
-## Results
+- **F1:** 0.6937
+- **Precision:** 0.6694
+- **Recall:** 0.7198
 
-- Accuracy: 0.98+
-- High Recall for minority landslide class
-- Improved F1-score compared to baseline UNet
+These are the notebook's recorded test-set results. The decision threshold was selected
+through a sweep on that test set, so this was not a fully independent evaluation with a
+previously fixed threshold. No competition ranking or unbiased benchmark superiority is
+claimed here.
 
----
+The visualization above is retained as an **individual historical example**. Its F1 of
+0.9384 must not be confused with the aggregate result or attributed to the final model
+without further provenance checks.
 
-## Technologies Used
+## What I learned
 
-- Python
-- TensorFlow / Keras
-- NumPy & Pandas
-- Matplotlib
-- Satellite image datasets
-
----
-
-## What I Learned
-
-This project improved my understanding of:
-
-- Handling imbalanced datasets
-- Semantic segmentation evaluation metrics
-- Model optimization strategies
-- Real-world AI application in environmental monitoring
+Working with class imbalance, geographic differences between dataset splits, threshold
+selection, and small landslide regions made evaluation as important as model architecture.
+The project strengthened my experience with semantic segmentation, model optimization,
+and environmental remote-sensing data.

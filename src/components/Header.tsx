@@ -13,8 +13,7 @@ type TimeDisplayProps = {
   timeZone: string;
   locale?: string; // Optionally allow locale, defaulting to 'en-GB'
 };
-const locationLabel =
-  person.location === "Asia/Baku" ? "Baku, Azerbaijan" : person.location;
+const locationLabel = person.location === "Asia/Baku" ? "Baku, Azerbaijan" : person.location;
 const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" }) => {
   const [currentTime, setCurrentTime] = useState("");
 
@@ -88,7 +87,12 @@ export const Header = () => {
           >
             <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
               {routes["/"] && (
-                <ToggleButton prefixIcon="home" href="/" selected={pathname === "/"} />
+                <ToggleButton
+                  prefixIcon="home"
+                  aria-label="Home"
+                  href="/"
+                  selected={pathname === "/"}
+                />
               )}
               <Line background="neutral-alpha-medium" vert maxHeight="24" />
               {routes["/about"] && (
@@ -96,6 +100,7 @@ export const Header = () => {
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       prefixIcon="person"
+                      aria-label="About"
                       href="/about"
                       label={about.label}
                       selected={pathname === "/about"}
@@ -104,6 +109,7 @@ export const Header = () => {
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       prefixIcon="person"
+                      aria-label="About"
                       href="/about"
                       selected={pathname === "/about"}
                     />
@@ -115,6 +121,7 @@ export const Header = () => {
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       prefixIcon="grid"
+                      aria-label="Projects"
                       href="/work"
                       label={work.label}
                       selected={pathname.startsWith("/work")}
@@ -123,6 +130,7 @@ export const Header = () => {
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       prefixIcon="grid"
+                      aria-label="Projects"
                       href="/work"
                       selected={pathname.startsWith("/work")}
                     />
@@ -134,6 +142,7 @@ export const Header = () => {
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       prefixIcon="book"
+                      aria-label="Blog"
                       href="/blog"
                       label={blog.label}
                       selected={pathname.startsWith("/blog")}
@@ -142,6 +151,7 @@ export const Header = () => {
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       prefixIcon="book"
+                      aria-label="Blog"
                       href="/blog"
                       selected={pathname.startsWith("/blog")}
                     />
@@ -153,6 +163,7 @@ export const Header = () => {
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       prefixIcon="gallery"
+                      aria-label="Gallery"
                       href="/gallery"
                       label={gallery.label}
                       selected={pathname.startsWith("/gallery")}
@@ -161,6 +172,7 @@ export const Header = () => {
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       prefixIcon="gallery"
+                      aria-label="Gallery"
                       href="/gallery"
                       selected={pathname.startsWith("/gallery")}
                     />

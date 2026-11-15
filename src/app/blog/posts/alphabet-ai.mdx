@@ -1,55 +1,37 @@
 ---
-title: "Building a Handwritten Alphabet AI with TensorFlow.js"
-description: "Deploying a neural network in the browser to recognize handwritten letters using EMNIST and TensorFlow.js."
+title: "Building Handwritten Alphabet Recognition with TensorFlow.js"
+summary: "Taking a TensorFlow CNN from EMNIST letters to canvas-based browser inference, with preprocessing and case-insensitive predictions."
 image: "/images/projects/alphabet-ai.png"
 publishedAt: "2026-03-06"
 tag: "Machine Learning"
 ---
 
-## Introduction
+## From training to browser inference
 
-Deploying machine learning models directly in the browser is becoming increasingly practical thanks to **TensorFlow.js**.
+I built **Handwritten Alphabet Recognition (A–Z)** around a TensorFlow CNN trained on
+letters from EMNIST ByClass. Users draw on a canvas, and **TensorFlow.js** runs the
+exported model in the browser without an inference backend.
 
-In this project, I built a handwritten alphabet recognition system that runs entirely on the client side.
+[Try the live application](https://alphabet-ai-mu.vercel.app/) · [GitHub repository](https://github.com/Oghuz20/alphabet-ai)
 
-Users draw a character on a canvas, and the model predicts the corresponding letter in real time.
+## Uppercase and lowercase letters
 
----
-## Try the Application
+The deployed letters model outputs 52 probabilities for A–Z and a–z. Adding each
+uppercase/lowercase pair produces 26 case-insensitive letter predictions. The interface
+shows the top three results with scores and an input-visualization panel.
 
-Live Demo:  
-https://alphabet-ai-mu.vercel.app/
+## Canvas input is different from dataset input
 
-GitHub Repository:  
-https://github.com/Oghuz20/alphabet-ai
+The preprocessing pipeline uses centering, resizing to 28 × 28, binarization, intensity
+inversion, center-of-mass alignment, and orientation correction. These steps reduce the
+input mismatch; they do not guarantee that every drawing resembles the training data.
+The debug preview makes failures easier to inspect.
 
-## Dataset
+## Deployment and evaluation scope
 
-The model was trained on the **EMNIST ByClass dataset**, which contains handwritten characters from A–Z and a–z.
+The application is deployed on Vercel with Next.js, TypeScript, HTML Canvas, and
+TensorFlow.js. The repository also contains a 26-output training alternative; the browser
+uses the exported 52-output graph model. I do not report a numerical test accuracy here
+without evidence connecting it to that deployed pipeline.
 
-Because the dataset produces **52 classes**, the application merges uppercase and lowercase probabilities to produce a **case-insensitive classifier with 26 outputs**.
-
----
-
-## Real-World Challenge: Canvas vs Dataset
-
-User drawings differ significantly from the dataset images.
-
-To solve this, a preprocessing pipeline was implemented:
-
-- Center-of-mass alignment
-- Binarization
-- Rescaling to 28×28
-- Pixel inversion
-- Orientation correction
-
-These steps ensure that the input distribution matches the training data.
-
----
-
-## Deployment
-
-The model runs entirely in the browser using **TensorFlow.js**, eliminating the need for a backend server.
-
-The application is deployed using **Vercel** and automatically updates whenever changes are pushed to GitHub.
-
+[Read the project case study](/work/alphabet-ai).

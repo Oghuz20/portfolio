@@ -17,3 +17,7 @@
         align-self: center;
     }
 }
+.hover:focus-visible {
+  outline: 2px solid var(--brand-on-background-strong);
+  outline-offset: 4px;
+}

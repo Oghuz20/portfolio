@@ -1,0 +1,14 @@
+{
+  "demo_type": "precomputed_static_example",
+  "source_pdf": "synthetic_energy_brief.pdf",
+  "question": "How much electricity did the demonstration solar site generate in 2025?",
+  "answer": "The demonstration site generated 60 megawatt-hours of electricity in 2025. Its battery stored 12 megawatt-hours for evening use.",
+  "citations": [
+    {
+      "document_name": "Synthetic Energy Brief",
+      "physical_page_number": 1,
+      "snippet": "The demonstration solar site generated 60 megawatt-hours of electricity in 2025. Its battery stored 12 megawatt-hours for evening use."
+    }
+  ],
+  "notice": "Illustrative, precomputed sample. This is not a live Gemini response."
+}

@@ -3,8 +3,8 @@ import { getRepo, getReposForPortfolio, GitHubRepo } from "@/lib/github";
 
 const FEATURED_REPOS = [
   "Landslide-Detection-Satellite-AI",
-  "cats-vs-dogs",
-  "portfolio",
+  "energy-environment-rag",
+  "alphabet-ai",
 ];
 
 function RepoCard({ repo }: { repo: GitHubRepo }) {
@@ -22,9 +22,7 @@ function RepoCard({ repo }: { repo: GitHubRepo }) {
         textDecoration: "none",
       }}
     >
-      <div style={{ fontWeight: 700, fontSize: 17 }}>
-        {repo.name}
-      </div>
+      <div style={{ fontWeight: 700, fontSize: 17 }}>{repo.name}</div>
 
       {repo.description && (
         <div
@@ -52,16 +50,15 @@ function RepoCard({ repo }: { repo: GitHubRepo }) {
         {repo.language && <span>{repo.language}</span>}
         <span>★ {repo.stargazers_count}</span>
         <span>⑂ {repo.forks_count}</span>
-        <span>
-          Updated {new Date(repo.updated_at).toLocaleDateString()}
-        </span>
+        <span>Updated {new Date(repo.updated_at).toLocaleDateString()}</span>
       </div>
     </a>
   );
 }
 
 export default async function GitHubRepoCards() {
-  const featured = await Promise.all(FEATURED_REPOS.map(getRepo));
+  const results = await Promise.all(FEATURED_REPOS.map(getRepo));
+  const featured = results.filter((repo): repo is GitHubRepo => repo !== null);
 
   // Auto repos = only those tagged with topic "show-on-portfolio"
   const autoRepos = await getReposForPortfolio("show-on-portfolio");
@@ -72,10 +69,14 @@ export default async function GitHubRepoCards() {
 
   return (
     <section style={{ marginTop: 28 }}>
-      <h2 style={{ fontSize: 20, fontWeight: 900, marginBottom: 12 }}>
-        Featured GitHub Projects
-      </h2>
+      <h2 style={{ fontSize: 20, fontWeight: 900, marginBottom: 12 }}>Featured GitHub Projects</h2>
 
+      {featured.length === 0 && (
+        <p>
+          Repository statistics are unavailable. The case studies above and the GitHub link below
+          remain available.
+        </p>
+      )}
       <div style={{ display: "grid", gap: 12 }}>
         {featured.map((repo) => (
           <RepoCard key={repo.id} repo={repo} />
@@ -84,17 +85,19 @@ export default async function GitHubRepoCards() {
 
       <div style={{ marginTop: 28 }}>
         <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
-          <h3 style={{ fontSize: 18, fontWeight: 900, marginBottom: 12 }}>
-            New Projects (Auto)
-          </h3>
-          <Link href="https://github.com/Oghuz20?tab=repositories" target="_blank" style={{ opacity: 0.8, fontSize: 14 }}>
+          <h3 style={{ fontSize: 18, fontWeight: 900, marginBottom: 12 }}>More repositories</h3>
+          <Link
+            href="https://github.com/Oghuz20?tab=repositories"
+            target="_blank"
+            style={{ opacity: 0.8, fontSize: 14 }}
+          >
             View GitHub
           </Link>
         </div>
 
         {autoFiltered.length === 0 ? (
           <div style={{ opacity: 0.6 }}>
-            More projects coming soon.
+            Browse the project case studies above or visit GitHub for more repositories.
           </div>
         ) : (
           <div style={{ display: "grid", gap: 12 }}>

@@ -1,3 +1,4 @@
+import { PdfDocumentDemo } from "@/components/work/PdfDocumentDemo";
 import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
 import React, { ReactNode } from "react";
 import { slugify as transliterate } from "transliteration";
@@ -171,6 +172,7 @@ function createHR() {
 }
 
 const components = {
+  PdfDocumentDemo,
   p: createParagraph as any,
   h1: createHeading("h1") as any,
   h2: createHeading("h2") as any,
