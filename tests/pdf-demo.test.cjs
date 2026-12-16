@@ -68,25 +68,31 @@ test("precomputed example clearly identifies saved data and exposes no chat or u
   assert.equal(example.citations.length, 1);
 });
 
-test("three primary CV projects have explicit ordering and technology labels without invented dates", () => {
+test("four featured projects have explicit ordering and technology labels", () => {
   const projects = sortPosts(getPosts(["src", "app", "work", "projects"]));
+  const featured = projects.filter((post) => post.metadata.featured);
   assert.deepEqual(
-    projects.slice(0, 3).map((post) => post.slug),
-    ["landslide-detection", "pdf-document-intelligence", "alphabet-ai"],
+    featured.map((post) => [post.slug, post.metadata.featuredOrder]),
+    [
+      ["landslide-detection", 1],
+      ["crisisalign", 2],
+      ["pdf-document-intelligence", 3],
+      ["geovision-ai", 4],
+    ],
   );
-  for (const project of projects.slice(0, 3)) {
+  for (const project of featured) {
     assert.ok(project.metadata.image);
     assert.ok(project.metadata.summary);
     assert.ok(project.metadata.technologies.length > 0);
     assert.ok(project.metadata.link.startsWith("https://github.com/Oghuz20/"));
   }
-  assert.equal(projects[1].metadata.title, "PDF Document Intelligence");
-  assert.equal(
-    projects[1].metadata.summary,
-    "RAG-powered PDF question answering with page-level source citations.",
+  assert.deepEqual(
+    projects.filter((post) => !post.metadata.featured).map((post) => post.slug),
+    ["alphabet-ai"],
   );
-  assert.equal(projects[1].metadata.publishedAt, undefined);
-  assert.equal(projects[3].slug, "cats-vs-dogs");
+  for (const project of featured.slice(1)) {
+    assert.equal(project.metadata.publishedAt, undefined);
+  }
 });
 
 test("optional project ranks and technology metadata remain safe for older content", () => {

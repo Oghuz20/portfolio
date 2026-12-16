@@ -9,13 +9,20 @@ You can view the deployed portfolio here: https://oghuz20.vercel.app
 
 ## 🧠 Featured Projects
 
-### Landslide Detection using Satellite Imagery
+### Landslide Detection Using Deep Learning
 
-A deep learning project for detecting landslides from satellite images using a UNet++ segmentation model.
-The model focuses on handling strong class imbalance and improving F1-score performance.
+A graduation thesis on pixel-level landslide segmentation using U-Net++ on
+14-channel Landslide4Sense imagery and terrain data. The recorded test F1 is 0.6937.
 
 GitHub Repository:
 https://github.com/Oghuz20/Landslide-Detection-Satellite-AI
+
+### CrisisAlign — Multimodal Crisis Analysis
+
+Collaborative research using BERTweet and CLIP for humanitarian category classification
+and text–image disagreement ranking on crisis-related posts.
+
+[CrisisAlign repository](https://github.com/Oghuz20/CrisisAlign)
 
 ### PDF Document Intelligence
 
@@ -26,6 +33,16 @@ precomputed example that needs no RAG backend or API key.
 
 GitHub: https://github.com/Oghuz20/energy-environment-rag
 
+### GeoVision AI — Satellite Image Analysis & Change Detection
+
+Land-cover segmentation and analysis of estimated change between 2021 and 2026 using
+Sentinel-2 imagery and ESA WorldCover labels. The project received the Azercosmos Best
+AI Model category award in 2026.
+
+[GeoVision AI repository](https://github.com/Oghuz20/geovision-ai) · [Streamlit dashboard](https://geovision-ai-baku.streamlit.app/)
+
+## Additional projects
+
 ### Handwritten Alphabet Recognition (A–Z)
 
 TensorFlow CNN handwriting recognition with TensorFlow.js browser inference, canvas input, and top-three case-insensitive predictions.
@@ -33,14 +50,6 @@ TensorFlow CNN handwriting recognition with TensorFlow.js browser inference, can
 GitHub: https://github.com/Oghuz20/alphabet-ai
 
 Live demo: https://alphabet-ai-mu.vercel.app/
-
-### Additional learning project: Cats vs Dogs Image Classification
-
-A Convolutional Neural Network (CNN) model built to classify images of cats and dogs.
-The project includes dataset preprocessing, model training, and evaluation.
-
-GitHub Repository:
-https://github.com/Oghuz20/cats-vs-dogs
 
 ## ⚙️ Technologies Used
 
@@ -56,7 +65,7 @@ https://github.com/Oghuz20/cats-vs-dogs
 ## 📌 About Me
 
 I am an AI & Machine Learning Engineer with a background in Process Automation Engineering.
-My interests include computer vision, deep learning, and applying AI solutions to real-world problems.
+My work includes computer vision, geospatial analysis, multimodal AI, and retrieval-augmented generation.
 
 ## 📬 Contact
 

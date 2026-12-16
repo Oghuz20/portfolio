@@ -1,10 +1,10 @@
 ---
 title: "Landslide Detection Using Deep Learning"
-summary: "Graduation thesis using PyTorch and UNet++ with EfficientNet-b5 for pixel-level landslide segmentation on Landslide4Sense."
+summary: "Graduation thesis on pixel-level landslide segmentation using 14-channel satellite and terrain data from Landslide4Sense."
 publishedAt: "2025-02-01"
 image: "/images/projects/landslide.png"
 imageAlt: "Historical landslide example comparing satellite imagery, ground truth, and a prediction"
-imageCaption: "Historical individual example (image_741.h5): F1 0.9384 applies only to this image. Its model provenance is not verified; it is not the aggregate 0.6937 result or a verified final-model prediction."
+imageCaption: "Historical prediction for a single Landslide4Sense image (image_741.h5). Model provenance is unverified."
 aspectRatio: "2326 / 1477"
 tag: "Computer Vision"
 featured: true
@@ -27,11 +27,11 @@ informative than overall accuracy for this imbalanced segmentation task.
 
 ## Architecture and training
 
-- UNet++ with EfficientNet-b5 and scSE decoder attention.
+- U-Net++ with EfficientNet-B5 and scSE decoder attention, implemented in Python and PyTorch.
 - Image preprocessing and augmentation for 128 × 128 satellite patches.
 - Weighted binary cross-entropy and Dice loss to address class imbalance.
-- Optuna hyperparameter optimization and two-phase training: training data first,
-  followed by combined training and validation data.
+- Optuna hyperparameter optimization and mixed-precision, two-phase training. The first phase
+  used the training split, and the second used the combined training and validation splits.
 
 The [final experiment notebook](https://github.com/Oghuz20/Landslide-Detection-Satellite-AI/blob/main/notebook/landslide-v2-kaggle.ipynb)
 contains the UNet++ implementation and recorded outputs. The repository also retains an
@@ -40,6 +40,7 @@ older Attention U-Net in `src/model.py`; that file is not the final model descri
 ## Recorded evaluation
 
 - **F1:** 0.6937
+- **U-Net baseline F1:** 0.6227
 - **Precision:** 0.6694
 - **Recall:** 0.7198
 

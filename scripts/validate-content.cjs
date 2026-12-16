@@ -43,7 +43,8 @@ for (const post of [...projects, ...blogs]) {
 }
 assert.deepEqual(projects.map((post) => post.slug).sort(), [
   "alphabet-ai",
-  "cats-vs-dogs",
+  "crisisalign",
+  "geovision-ai",
   "landslide-detection",
   "pdf-document-intelligence",
 ]);

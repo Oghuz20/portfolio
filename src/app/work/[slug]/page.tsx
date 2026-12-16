@@ -49,7 +49,8 @@ export async function generateMetadata({
       title: post.metadata.title,
       description: post.metadata.summary,
       baseURL: baseURL,
-      image: post.metadata.image || `/api/og/generate?title=${post.metadata.title}`,
+      image:
+        post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`,
       path: `${work.path}/${post.slug}`,
     }),
     alternates: { canonical: new URL(`${work.path}/${post.slug}`, baseURL).toString() },
@@ -102,10 +103,16 @@ export default async function Project({
           <SmartLink href="/work">
             <Text variant="label-strong-m">Projects</Text>
           </SmartLink>
-          <Text variant="body-default-xs" onBackground="neutral-weak" marginBottom="12">
-            {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
-          </Text>
-          <Heading variant="display-strong-m">{post.metadata.title}</Heading>
+          {(post.metadata.tag || post.metadata.publishedAt) && (
+            <Text variant="body-default-xs" onBackground="neutral-weak">
+              {[post.metadata.tag, post.metadata.publishedAt && formatDate(post.metadata.publishedAt)]
+                .filter(Boolean)
+                .join(" · ")}
+            </Text>
+          )}
+          <Heading as="h1" wrap="balance" variant="display-strong-m">
+            {post.metadata.title}
+          </Heading>
         </Column>
         <Row marginBottom="32" horizontal="center">
           <Row gap="16" vertical="center">

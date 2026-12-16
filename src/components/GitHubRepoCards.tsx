@@ -3,8 +3,9 @@ import { getRepo, getReposForPortfolio, GitHubRepo } from "@/lib/github";
 
 const FEATURED_REPOS = [
   "Landslide-Detection-Satellite-AI",
+  "CrisisAlign",
   "energy-environment-rag",
-  "alphabet-ai",
+  "geovision-ai",
 ];
 
 function RepoCard({ repo }: { repo: GitHubRepo }) {
@@ -65,7 +66,10 @@ export default async function GitHubRepoCards() {
 
   // Avoid duplicates if you tag a featured repo
   const featuredFull = new Set(featured.map((r) => r.full_name));
-  const autoFiltered = autoRepos.filter((r) => !featuredFull.has(r.full_name));
+  const autoFiltered = autoRepos.filter(
+    (repo) =>
+      !featuredFull.has(repo.full_name) && repo.full_name.toLowerCase() !== "oghuz20/cats-vs-dogs",
+  );
 
   return (
     <section style={{ marginTop: 28 }}>

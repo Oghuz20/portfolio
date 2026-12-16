@@ -1,0 +1,61 @@
+---
+title: "CrisisAlign — Multimodal Crisis Analysis"
+summary: "Collaborative research on humanitarian category classification and text–image disagreement in crisis-related social media posts."
+image: "/images/projects/crisisalign-held-out.png"
+imageAlt: "CrisisAlign evaluation chart comparing development and official test metrics for the selected model"
+imageCaption: "The project's development and official test results for the selected checkpoint."
+aspectRatio: "615 / 371"
+tag: "Multimodal AI / Deep Learning Research"
+featured: true
+featuredOrder: 2
+technologies: ["PyTorch", "BERTweet", "CLIP", "Hugging Face Transformers"]
+link: "https://github.com/Oghuz20/CrisisAlign"
+---
+
+[GitHub repository](https://github.com/Oghuz20/CrisisAlign) · [Model card and evaluation](https://github.com/Oghuz20/CrisisAlign/blob/main/docs/MODEL_CARD.md)
+
+## Research question
+
+I co-developed CrisisAlign as a team research project using **CrisisMMD v2**. A crisis post's
+caption and image can refer to different humanitarian categories. We studied whether combining
+both modalities improves classification and whether a disagreement score helps people choose
+which posts to review first.
+
+## Architecture and experiments
+
+In Python and PyTorch, the selected model uses **BERTweet-base** for captions and **CLIP
+ViT-B/16** for images. It projects each representation to 256 dimensions and combines them through
+late fusion. The network has separate five-category heads for text and images and a learned
+agreement head. For complete pairs, the reported review ranking uses one minus the dot product
+of the two category distributions.
+
+We compared standalone BERTweet and CLIP baselines, explored fusion and modality dropout,
+and evaluated a matched routing ablation across three seeds. Removing the image head's direct
+access to caption features improved its scores on conflicting pairs but hurt agreeing pairs and
+missed the study's overall success criteria. The selected model retained fused routing.
+Historical runs across different protocols provide descriptive comparisons.
+
+## Official held-out evaluation
+
+The checkpoint was selected on development data before evaluating the official test split of
+2,237 pairs with a fixed model and scoring procedure.
+
+- **Image macro-F1** was **0.7641**.
+- **Disagreement average precision** was **0.8556**.
+- Reviewing **60%** of posts surfaced **1,052 of 1,267 disagreements (83%)**, compared with about
+  760 expected from random review at the same workload.
+
+[Official test summary](https://github.com/Oghuz20/CrisisAlign/blob/main/docs/results/official_test/official_test_summary.md)
+
+<Media src="/images/projects/crisisalign-confusion-matrix.png" alt="Official test confusion matrices by humanitarian category for the text and image classifiers" aspectRatio="680 / 371" objectFit="contain" />
+
+## Evaluation limits
+
+The full split includes 61 pairs with exact training-image matches. A sensitivity check excluding
+them gave image macro-F1 of 0.7667 and disagreement AP of 0.8528. Near-duplicate overlap was not
+fully assessed. The image classifier missed 43 of 101 affected-individuals examples in the full
+test split.
+
+The disagreement labels measure differences between humanitarian categories. They do not
+establish factual contradiction or misinformation. The review-budget result is a retrospective
+benchmark for human-review prioritization. Operational use in emergencies has not been established.

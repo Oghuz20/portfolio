@@ -1,13 +1,13 @@
 ---
 title: "PDF Document Intelligence"
-summary: "RAG-powered PDF question answering with page-level source citations."
+summary: "Locally runnable PDF question answering with page-level citations and isolated workspaces."
 image: "/images/projects/pdf-document-intelligence-answer.png"
 imageAlt: "PDF Document Intelligence showing an uploaded synthetic PDF, a Gemini answer, a page-one source citation, and retrieved evidence"
 imageCaption: "Real local Docker application: the synthetic PDF, an actual Gemini-generated answer, and physical-page source evidence."
 aspectRatio: "1440 / 1280"
 tag: "Generative AI & RAG"
 featured: true
-featuredOrder: 2
+featuredOrder: 3
 technologies: ["Next.js", "FastAPI", "MiniLM", "ChromaDB", "Gemini", "Docker Compose"]
 link: "https://github.com/Oghuz20/energy-environment-rag"
 ---
@@ -26,12 +26,13 @@ example uses saved, illustrative data.
 
 ## Architecture and workflow
 
-The **Next.js** frontend uploads a PDF to **FastAPI**. The backend extracts text page by
-page, creates page-contained chunks, and generates local **MiniLM** embeddings.
-**ChromaDB** retrieves relevant passages within the selected temporary workspace.
+The **Next.js** frontend uploads a PDF through the **FastAPI** REST API. The Python backend
+validates requests and responses with **Pydantic**, extracts text page by page, and generates
+local **MiniLM** embeddings via **Sentence Transformers**. **ChromaDB** retrieves relevant
+passages within the selected temporary workspace, then lexical reranking reorders the candidates.
 **Gemini** receives the question and retrieved evidence to generate an answer.
 
-`Upload → Extract pages → Chunk → Embed → Retrieve → Generate → Inspect sources`
+`Upload → Extract pages → Chunk → Embed → Retrieve → Rerank → Generate → Inspect sources`
 
 Each chunk retains its physical page and page-local character offsets. Citations are
 constructed from retrieved metadata; they provide source provenance rather than

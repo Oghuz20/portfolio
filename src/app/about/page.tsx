@@ -7,6 +7,7 @@ import {
   Icon,
   IconButton,
   Media,
+  SmartLink,
   Tag,
   Text,
   Meta,
@@ -49,6 +50,11 @@ export default function About() {
       title: about.studies.title,
       display: about.studies.display,
       items: about.studies.institutions.map((institution) => institution.name),
+    },
+    {
+      title: about.credentials.title,
+      display: about.credentials.items.length > 0,
+      items: [],
     },
     {
       title: about.technical.title,
@@ -293,19 +299,51 @@ export default function About() {
               </>
             )}
 
+            {about.credentials.items.length > 0 && (
+              <>
+                <Heading
+                  as="h2"
+                  id={about.credentials.title}
+                  variant="display-strong-s"
+                  marginBottom="m"
+                >
+                  {about.credentials.title}
+                </Heading>
+                <Column fillWidth gap="m" marginBottom="40">
+                  {about.credentials.items.map(({ title, links }) => (
+                    <Column key={title} fillWidth gap="4">
+                      <Text variant="heading-strong-m">{title}</Text>
+                      <Row wrap gap="12">
+                        {links.map(({ label, href }) => (
+                          <SmartLink
+                            key={href}
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {label}
+                          </SmartLink>
+                        ))}
+                      </Row>
+                    </Column>
+                  ))}
+                </Column>
+              </>
+            )}
+
             {about.technical.display && (
               <>
                 <Heading
                   as="h2"
                   id={about.technical.title}
                   variant="display-strong-s"
-                  marginBottom="40"
+                  marginBottom="m"
                 >
                   {about.technical.title}
                 </Heading>
-                <Column fillWidth gap="l">
-                  {about.technical.skills.map((skill, index) => (
-                    <Column key={`${skill}-${index}`} fillWidth gap="4">
+                <Column fillWidth gap="m">
+                  {about.technical.skills.map((skill) => (
+                    <Column key={skill.title} fillWidth gap="4">
                       <Text id={skill.title} variant="heading-strong-l">
                         {skill.title}
                       </Text>

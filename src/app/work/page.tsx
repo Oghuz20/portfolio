@@ -38,7 +38,11 @@ export default function Work() {
         <Heading marginBottom="l" variant="heading-strong-xl" align="center">
           {work.title}
         </Heading>
-        <Projects />
+        <Projects featured />
+        <Heading as="h2" marginBottom="l" variant="heading-strong-xl" align="center">
+          Additional projects
+        </Heading>
+        <Projects featured={false} />
         <Suspense
           fallback={
             <a href="https://github.com/Oghuz20?tab=repositories">Browse GitHub repositories</a>

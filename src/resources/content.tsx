@@ -5,11 +5,11 @@ const person: Person = {
   firstName: "Oghuz",
   lastName: "Hasanli",
   name: `Oghuz Hasanli`,
-  role: "AI & Machine Learning Engineer",
+  role: "AI & Machine Learning Engineer | Computer Vision | Multimodal AI",
   avatar: "/images/oghuz.jpg",
   email: "oguzhsnli2@gmail.com",
   location: "Asia/Baku", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-  languages: ["English (Upper-Intermediate)", "Azerbaijani (Proficiency)", "Turkish (Proficiency)"], // optional: Leave the array empty if you don't want to display languages
+  languages: ["Azerbaijani (Native)", "English (Upper-Intermediate)", "Turkish (Fluent)"], // optional: Leave the array empty if you don't want to display languages
 };
 
 const newsletter: Newsletter = {
@@ -49,9 +49,9 @@ const home: Home = {
   path: "/",
   image: "/images/oghuz.jpg",
   label: "Home",
-  title: `${person.name}'s Portfolio`,
-  description: `Computer vision, deep learning, and RAG projects by ${person.name}, ${person.role}.`,
-  headline: <>Building intelligent systems with AI & Machine Learning</>,
+  title: `${person.name} | AI & Machine Learning Engineer`,
+  description: `Explore ${person.name}'s work in computer vision, geospatial AI, multimodal learning, and retrieval-augmented generation.`,
+  headline: <>AI &amp; Machine Learning Engineer</>,
   featured: {
     display: true,
     title: (
@@ -67,8 +67,8 @@ const home: Home = {
   },
   subline: (
     <>
-      I&apos;m Oghuz, an AI & Machine Learning Engineer based in Baku, building practical
-      applications with computer vision, deep learning, and retrieval-augmented generation.
+      I&apos;m Oghuz Hasanli. I build and evaluate models for computer vision and multimodal AI,
+      and develop applications that use retrieval-augmented generation.
     </>
   ),
 };
@@ -77,7 +77,7 @@ const about: About = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} from ${locationLabel}`,
+  description: `Meet ${person.name}, an AI and machine learning engineer based in ${locationLabel}, and explore his experience, education, and technical skills.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -94,13 +94,13 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        I&apos;m Oghuz, an AI & Machine Learning Engineer with an engineering background and
-        hands-on experience developing computer vision, deep learning, and RAG applications. I work
-        with Python, PyTorch, TensorFlow, and model evaluation to build practical AI systems.
+        My work spans satellite image segmentation, land-cover change analysis, and collaborative
+        research on how text and images describe crises. I also built a PDF question-answering
+        application that lets readers trace generated answers back to source pages.
         <br />
-        <br />I completed a Data Science Internship at QSS Analytics and mentored beginner Python
-        students at Data Science Academy. I graduated from Baku Higher Oil School in May 2026 and am
-        continuing my AI engineering and software development studies at AI Academy.
+        <br />I studied Process Automation Engineering and am continuing my training at AI Academy.
+        Across my projects, I focus on developing models, comparing approaches, and evaluating where
+        they work and where they fail.
       </>
     ),
   },
@@ -148,33 +148,64 @@ const about: About = {
     institutions: [
       {
         name: "AI Academy — AI Engineering Program",
-        description: (
-          <>
-            April 2026–present, Baku. Completed foundational mathematics and software engineering
-            modules, including OOP, FastAPI, REST APIs, and Docker. Currently developing practical
-            projects while studying deep learning and NLP.
-          </>
-        ),
+        description: <>April 2026–present · Baku, Azerbaijan</>,
       },
       {
         name: "Baku Higher Oil School",
         description: (
           <>
-            Bachelor&apos;s degree in Process Automation Engineering, September 2021–May 2026.
-            Graduated May 2026 with a GPA of 88.3/100. Built a foundation in automation, control
-            systems, analytical thinking, and engineering problem-solving.
+            BSc in Process Automation Engineering · September 2021–May 2026 · GPA 88.3/100
           </>
         ),
       },
       {
-        name: "Code Next — Technest Scholarship Program",
-        description: (
-          <>
-            Data Science & Machine Learning Course, June 2024–January 2025. Practical work in
-            Python, data preprocessing, machine learning model development, and performance
-            evaluation.
-          </>
-        ),
+        name: "Code Next Academy — Technest Scholarship",
+        description: <>Data Science &amp; Machine Learning · June 2024–January 2025</>,
+      },
+    ],
+  },
+  credentials: {
+    title: "Awards & certifications",
+    items: [
+      {
+        title: "Best AI Model Award — 9th Earth Remote Sensing Competition, Azercosmos (2026)",
+        links: [
+          {
+            label: "Azercosmos certificate",
+            href: "https://drive.google.com/file/d/1twZYZ-WdKjlmM84IqiFS14Z4atHzCLjN/view?usp=sharing",
+          },
+        ],
+      },
+      {
+        title: "Data Science & Machine Learning Training — Code Next Academy / Technest Azerbaijan",
+        links: [
+          {
+            label: "Code Next certificate",
+            href: "https://drive.google.com/file/d/1iV3PVOkGxQzIDH-sqqgkS5d0-0ZexjgS/view",
+          },
+          {
+            label: "Technest certificate",
+            href: "https://drive.google.com/file/d/1e10Dtx4Ze8W3JYopzWLH-5VmAukR5IYs/view",
+          },
+        ],
+      },
+      {
+        title: "Data Science Internship — QSS Analytics",
+        links: [
+          {
+            label: "QSS Analytics certificate",
+            href: "https://drive.google.com/file/d/1KTeDPInsJXja_P-j4W5sKDHK49WMt7kQ/view?usp=sharing",
+          },
+        ],
+      },
+      {
+        title: "AI & ML: From Basics to Neural Networks — Coursera",
+        links: [
+          {
+            label: "Coursera certificate",
+            href: "https://coursera.org/share/34aa1f2ff8dbe52376832fb432e637b7",
+          },
+        ],
       },
     ],
   },
@@ -184,14 +215,14 @@ const about: About = {
     skills: [
       {
         title: "Programming & Data",
-        description: <>Python, SQL, Pandas, NumPy, Matplotlib, and Seaborn.</>,
+        description: <>Python, SQL, NumPy, pandas, Matplotlib, and Seaborn.</>,
       },
       {
         title: "Machine Learning",
         description: (
           <>
-            Scikit-learn, XGBoost, LightGBM, CatBoost, feature engineering, model evaluation, and
-            hyperparameter tuning.
+            Supervised and unsupervised learning, feature engineering, ensembles, calibration,
+            and model evaluation. scikit-learn, XGBoost, LightGBM, CatBoost, and Optuna.
           </>
         ),
       },
@@ -199,26 +230,46 @@ const about: About = {
         title: "Deep Learning & Computer Vision",
         description: (
           <>
-            PyTorch, TensorFlow, Keras, CNNs, semantic segmentation, UNet++, transfer learning, and
-            object detection.
+            CNNs, transfer learning, mixed precision, image classification, semantic segmentation,
+            augmentation, tiled inference, and model ensembling. PyTorch, TorchVision, TensorFlow,
+            Keras, U-Net, U-Net++, EfficientNet, Albumentations, and Segmentation Models PyTorch.
           </>
         ),
       },
       {
-        title: "Generative AI & RAG",
+        title: "Geospatial AI",
         description: (
           <>
-            Retrieval-augmented generation, semantic search, Sentence Transformers, embeddings,
-            ChromaDB, Gemini API, and PDF document processing.
+            Sentinel-2 multispectral imagery, elevation models, ESA WorldCover, NDVI and NDWI,
+            land-cover mapping, and change detection. Rasterio and Google Earth Engine.
           </>
         ),
       },
       {
-        title: "Software & Deployment",
+        title: "NLP, Multimodal AI & RAG",
         description: (
           <>
-            FastAPI, REST APIs, Pydantic, Git, Docker, Docker Compose, automated testing,
-            PostgreSQL, and SQLAlchemy.
+            Attention, BERT, CLIP, tokenization, embeddings, and text–image learning. Hugging Face
+            Transformers, Sentence Transformers, semantic retrieval and reranking, ChromaDB,
+            and Gemini API integration.
+          </>
+        ),
+      },
+      {
+        title: "Software Engineering",
+        description: (
+          <>
+            FastAPI, REST APIs, Pydantic, PostgreSQL, SQLAlchemy, Git, Docker Compose, Streamlit,
+            and automated testing with pytest.
+          </>
+        ),
+      },
+      {
+        title: "Coursework Foundations",
+        description: (
+          <>
+            RNNs (LSTM, GRU), GPT, ResNet, ViT, object detection and instance segmentation
+            (YOLO, Faster R-CNN, Mask R-CNN, mAP), self-supervised learning, and domain adaptation.
           </>
         ),
       },
@@ -239,9 +290,9 @@ const work: Work = {
   path: "/work",
   label: "Projects",
   title: `Projects – ${person.name}`,
-  description: `Computer vision, deep learning, and applied AI projects by ${person.name}`,
+  description: `Case studies by ${person.name} covering satellite image segmentation, geospatial change analysis, multimodal crisis research, and PDF question answering.`,
   // Create new project pages by adding a new .mdx file to app/work/projects
-  // All projects will be listed on the /home and /work routes
+  // Featured projects appear on the home page. Work lists all projects.
 };
 
 const gallery: Gallery = {

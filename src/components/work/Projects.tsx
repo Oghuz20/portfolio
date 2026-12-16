@@ -5,15 +5,14 @@ import { ProjectCard } from "@/components";
 interface ProjectsProps {
   range?: [number, number?];
   exclude?: string[];
+  featured?: boolean;
 }
 
-export function Projects({ range, exclude }: ProjectsProps) {
-  let allProjects = getPosts(["src", "app", "work", "projects"]);
-
-  // Exclude by slug (exact match)
-  if (exclude && exclude.length > 0) {
-    allProjects = allProjects.filter((post) => !exclude.includes(post.slug));
-  }
+export function Projects({ range, exclude, featured }: ProjectsProps) {
+  const allProjects = getPosts(["src", "app", "work", "projects"]).filter(
+    (post) =>
+      !exclude?.includes(post.slug) && (featured === undefined || post.metadata.featured === featured),
+  );
 
   const sortedProjects = sortPosts(allProjects);
 

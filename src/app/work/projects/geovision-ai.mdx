@@ -1,0 +1,52 @@
+---
+title: "GeoVision AI — Satellite Image Analysis & Change Detection"
+summary: "Land-cover segmentation and change analysis from 2021 to 2026 using Sentinel-2 imagery and ESA WorldCover labels."
+image: "/images/projects/geovision-comparison.png"
+imageAlt: "Side-by-side model-derived land-cover maps of the study area in 2021 and 2026"
+imageCaption: "Predicted land cover from the June 2021 and June 2026 Sentinel-2 scenes."
+aspectRatio: "1864 / 1256"
+tag: "Computer Vision / Geospatial AI"
+featured: true
+featuredOrder: 4
+technologies: ["PyTorch", "Sentinel-2", "Rasterio", "Google Earth Engine", "Streamlit"]
+link: "https://github.com/Oghuz20/geovision-ai"
+---
+
+[GitHub repository](https://github.com/Oghuz20/geovision-ai) · [Explore the Streamlit dashboard](https://geovision-ai-baku.streamlit.app/)
+
+The dashboard may take a short time to start after inactivity.
+
+## Study area and recognition
+
+I built GeoVision AI to map land cover and estimate changes across the Khirdalan–Masazir–Binagadi
+study area in Azerbaijan using two Sentinel-2 observations, from June 2021 and June 2026. The
+project received the **Best AI Model** category award at the **9th Earth Remote Sensing
+Competition**, organized by Azercosmos in 2026.
+
+[Azercosmos certificate](https://drive.google.com/file/d/1twZYZ-WdKjlmM84IqiFS14Z4atHzCLjN/view?usp=sharing)
+
+## Segmentation and change analysis
+
+- **Inputs and reference labels.** The Python workflow uses Sentinel-2 RGB and near-infrared bands.
+  Training imagery was exported through Google Earth Engine and paired with ESA WorldCover 2021
+  labels. The analysis uses Rasterio and spectral indicators including NDVI and NDWI.
+- **Models.** PyTorch and Segmentation Models PyTorch implement U-Net with EfficientNet-B3 and
+  U-Net++ with EfficientNet-B5. The ensemble predicts land cover over tiles for each observation.
+- **Change analysis.** Comparing the two predicted maps produces a class transition matrix and
+  spatial hotspots of estimated change. The dashboard presents the study outputs for exploration.
+
+<Media src="/images/projects/geovision-hotspots.png" alt="GeoVision AI spatial hotspots derived from predicted land-cover transitions across the study area" aspectRatio="966 / 1020" objectFit="contain" />
+
+## Interpreting the maps
+
+ESA WorldCover is itself model-derived, and the study area has no independent ground-truth map.
+Built-up examples are sparse in the test data. Generalization is also affected by differences in
+the export grid, preprocessing, and radiometry between training and study-area imagery.
+
+Each year is represented by one June scene. Seasonal vegetation and moisture differences,
+radiometric differences, and cloud shadow can change the model's labels. Errors from either date
+can appear as transitions, and padding near the study-area boundary can influence edge hotspots.
+These maps identify candidate changes. Independent imagery or field evidence would be needed to
+confirm urban development at those locations.
+
+[Data sources and documented limitations](https://github.com/Oghuz20/geovision-ai#limitations)
